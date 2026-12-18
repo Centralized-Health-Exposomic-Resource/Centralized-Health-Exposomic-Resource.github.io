@@ -33,6 +33,7 @@
 .md-typeset { font-size: .78rem; }
 .md-typeset h1, .md-typeset h2, .md-typeset h3 { color: var(--cher-ink); font-weight: 750; letter-spacing: -.045em; }
 .md-typeset h1 { font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: 1.02; margin: 1.1rem 0 1.4rem; max-width: 720px; }
+.md-typeset .hero h1 { font-size: clamp(2.15rem, 4vw, 3.5rem); line-height: 1.08; margin: .8rem 0 1.1rem; max-width: 590px; }
 .md-typeset h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.12; margin-top: 0; }
 .md-typeset p { color: var(--md-default-fg-color--light); line-height: 1.8; }
 .md-typeset .hero { display: grid; grid-template-columns: 1.04fr .96fr; gap: 3rem; align-items: center; max-width: 1180px; padding: 5.4rem 2.5rem 4.5rem; margin: auto; }
