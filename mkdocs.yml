@@ -1,0 +1,59 @@
+site_name: C-HER
+site_description: Centralized Health & Exposomic Resource
+site_url: https://centralized-health-exposomic-resource.github.io/
+repo_name: Centralized-Health-Exposomic-Resource
+repo_url: https://github.com/Centralized-Health-Exposomic-Resource
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  custom_dir: overrides
+  logo: assets/images/C-HER_logo.svg
+  favicon: assets/images/C-HER_logo.svg
+  font:
+    text: Manrope
+    code: JetBrains Mono
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - content.action.edit
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Centralized-Health-Exposomic-Resource
+
+nav:
+  - Home: index.md
+  - About: about.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+
+plugins:
+  - search
