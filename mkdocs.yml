@@ -46,6 +46,13 @@ extra:
 nav:
   - Home: index.md
   - About: about.md
+  - Standards:
+      - Workflows: standards/workflows.md
+      - Spatial unit: standards/spatial-unit.md
+      - QA/QC: standards/qaqc.md
+      - Geocoding: standards/geocoding.md
+      - Metadata: standards/metadata.md
+      - Storage: standards/storage.md
 
 markdown_extensions:
   - admonition
