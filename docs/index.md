@@ -26,7 +26,7 @@ The **Centralized Health & Exposomic Resource** brings people and ideas together
 </div>
 </div>
 
-<div class="ticker" markdown>
+<div class="ticker">
 <span>ENVIRONMENT</span><i>✳</i><span>HEALTH</span><i>✳</i><span>EXPOSOME</span><i>✳</i><span>COMMUNITY</span>
 </div>
 
