@@ -8,8 +8,12 @@
 
 The **Centralized Health & Exposomic Resource** brings people and ideas together to understand how environments shape health across the lifespan.
 
+<div class="hero-actions" markdown>
+
 [Discover C-HER](about.md){ .md-button .md-button--primary }
 [Explore our focus](#a-broader-view-of-health){ .md-button }
+
+</div>
 
 </div>
 
