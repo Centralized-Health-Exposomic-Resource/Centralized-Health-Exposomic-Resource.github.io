@@ -61,8 +61,20 @@ Encourage collaboration and resources that help exposomic research grow and make
 C-HER applies the same standard across every dataset. Select a hexagon to see how each part works.
 
 <div class="hex-diagram">
-<svg viewBox="0 0 520 500" role="group" aria-label="The six C-HER standards">
-
+<svg class="hexsvg" viewBox="0 0 520 500" role="group" aria-label="The six C-HER standards" style="display:block;width:100%;max-width:560px;height:auto;margin:2.5rem auto;overflow:visible">
+<style>
+.hexsvg .hex-cell{cursor:pointer;outline:none}
+.hexsvg polygon{fill:var(--cher-mint,#e3eee5);stroke:var(--cher-green,#176b5e);stroke-width:2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;transition:fill .2s,transform .2s}
+.hexsvg text{font-family:inherit;text-anchor:middle;fill:var(--cher-ink,#173a35);pointer-events:none}
+.hexsvg .hex-title{font-size:16px;font-weight:800}
+.hexsvg .hex-sub{font-size:11.5px;opacity:.85}
+.hexsvg .hex-cell:hover polygon,.hexsvg .hex-cell:focus-visible polygon{fill:var(--cher-green,#176b5e);transform:scale(1.04)}
+.hexsvg .hex-cell:hover text,.hexsvg .hex-cell:focus-visible text{fill:#fff}
+.hexsvg .hex-core polygon{fill:var(--cher-green,#176b5e)}
+.hexsvg .hex-core text{fill:#fff}
+.hexsvg .hex-core-title{font-size:26px;font-weight:850}
+.hexsvg .hex-core-sub{font-size:11.5px}
+</style>
 <a class="hex-cell" href="standards/workflows/" aria-label="Standard workflows: Prefect"><g transform="translate(173.4 100)">
 <polygon points="0,-95 82.3,-47.5 82.3,47.5 0,95 -82.3,47.5 -82.3,-47.5"/>
 <text class="hex-title"><tspan x="0" y="-14">Standard</tspan><tspan x="0" y="4">workflows</tspan></text>
