@@ -79,3 +79,45 @@
   .ticker { flex-wrap: wrap; font-size: .53rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* ---------- Hex diagram ---------- */
+.hex-diagram { max-width: 560px; margin: 2.5rem auto; padding-inline: 1rem; }
+.hex-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.hex-cell { cursor: pointer; outline: none; }
+.hex-diagram polygon {
+  fill: var(--cher-mint);
+  stroke: var(--cher-green);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill .2s, transform .2s;
+}
+.hex-diagram text { font-family: inherit; text-anchor: middle; fill: var(--cher-ink); pointer-events: none; transition: fill .2s; }
+.hex-title { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.hex-sub   { font-size: 11.5px; opacity: .85; }
+
+.hex-cell:hover polygon,
+.hex-cell:focus-visible polygon { fill: var(--cher-green); transform: scale(1.04); }
+.hex-cell:hover text,
+.hex-cell:focus-visible text { fill: #fff; }
+.hex-cell:focus-visible polygon { stroke-width: 4; stroke: var(--cher-lime); }
+
+/* Center hexagon (not a link) */
+.hex-core polygon { fill: var(--cher-green); }
+.hex-core text { fill: #fff; }
+.hex-core-title { font-size: 26px; font-weight: 850; letter-spacing: -.04em; }
+.hex-core-sub   { font-size: 11.5px; }
+
+/* Phones: titles only, so the text stays readable */
+@media (max-width: 520px) {
+  .hex-sub, .hex-core-sub { display: none; }
+  .hex-title { font-size: 20px; transform: translateY(10px); }
+  .hex-core-title { transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hex-diagram polygon, .hex-diagram text { transition: none; }
+  .hex-cell:hover polygon, .hex-cell:focus-visible polygon { transform: none; }
+}
