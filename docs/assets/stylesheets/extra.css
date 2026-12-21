@@ -121,3 +121,8 @@
   .hex-diagram polygon, .hex-diagram text { transition: none; }
   .hex-cell:hover polygon, .hex-cell:focus-visible polygon { transform: none; }
 }
+
+/* Wider page, narrower sidebars */
+.md-grid { max-width: 80rem; }
+.md-sidebar { width: 9rem; }
+.md-nav { font-size: .66rem; }
