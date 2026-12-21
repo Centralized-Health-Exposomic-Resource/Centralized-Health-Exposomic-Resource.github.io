@@ -126,3 +126,21 @@
 .md-grid { max-width: 80rem; }
 .md-sidebar { width: 9rem; }
 .md-nav { font-size: .66rem; }
+
+/* Hero: use the full content column, left-aligned */
+.md-typeset .hero {
+  max-width: none;
+  margin: 0;
+  padding: 3.5rem 1.5rem 3rem 2rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+}
+
+/* Headline: smaller, balanced wrapping (avoids a lone "us.") */
+.md-typeset .hero h1 {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  max-width: none;
+  text-wrap: balance;
+}
+
+/* Shrink the pencil icon */
+.md-content__button { transform: scale(.75); transform-origin: top right; }
