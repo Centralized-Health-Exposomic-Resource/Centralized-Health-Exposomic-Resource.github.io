@@ -12,4 +12,4 @@ One or two sentences on what this standard is and why C-HER uses it.
 
 ---
 
-[← Back to all standards](../../index.md#one-standard)
+[← Back to all standards](../index.md#one-standard)
