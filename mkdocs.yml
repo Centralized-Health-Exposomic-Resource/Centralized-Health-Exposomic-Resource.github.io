@@ -54,6 +54,9 @@ nav:
       - Storage: standards/storage.md
   - Publications:
       - Papers: publications/papers.md
+  - Notebooks:
+      - notebooks/index.md
+      - Getting started: notebooks/getting-started.ipynb
 
 markdown_extensions:
   - admonition
