@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hexify animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent}
+svg{display:block;width:100%;height:auto}
+text{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+.t{font-size:15px;font-weight:800;fill:#173a35}
+.s{font-size:11.5px;font-weight:500;fill:#5a7069}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 760 420" role="img" aria-label="Point, vector and raster layers stack together and are converted into one hexagonal grid of harmonized values">
+<g id="scene">
+<g id="raster"></g>
+<g id="vector"></g>
+<g id="hexes"></g>
+<g id="points"></g>
+<g id="labels"></g>
+</g>
+</svg>
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", S = 200, CX = 300, A = .866, T = 14000;
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const txt = (parent, x, y, cls, s) => { const e = el('text', {x, y, class: cls}, parent); e.textContent = s; };
+
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => ease((t - a) / (b - a));
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+const ramp = (st, t) => {
+  t = clamp(t);
+  const n = st.length - 1, f = t * n, i = Math.min(n - 1, Math.floor(f)), u = f - i;
+  const a = rgb(st[i]), b = rgb(st[i + 1]);
+  return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(',') + ')';
+};
+
+const BLUE  = ['#2a2f9c', '#2e58c8', '#37a0e0', '#6fd6b0'];
+const REDS  = ['#fbe6c8', '#f3b98a', '#e07a50', '#b02a1f', '#7a1510'];
+const TAN   = ['#e3d29c', '#cdaa66', '#b2823d', '#8a5a24', '#60391a'];
+const GREEN = ['#a9cf7c', '#68a64a', '#3d7f2e'];
+
+// A smooth made-up surface (0..1) that stands in for the raster data
+const field = (x, y) => {
+  const u = x / S * 6.283, v = y / S * 6.283;
+  return clamp(.5 + .28 * Math.sin(u * 1.2 + 1) * Math.cos(v * 1.1) + .16 * Math.sin(u * 2.6 + v * 1.8) + .1 * Math.cos(v * 3 - u));
+};
+
+const place = (node, y) =>
+  node.setAttribute('transform', `translate(${CX} ${y}) matrix(${A} .5 ${-A} .5 0 0) translate(-100 -100)`);
+const off = (x, y) => [A * ((x - 100) - (y - 100)), .5 * ((x - 100) + (y - 100))];
+
+/* ---------- Raster ---------- */
+const raster = $('raster');
+const N = 25, cs = S / N;
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++)
+  el('rect', {x: i * cs, y: j * cs, width: cs + .4, height: cs + .4,
+              fill: ramp(BLUE, field((i + .5) * cs, (j + .5) * cs))}, raster);
+
+/* ---------- Vector (irregular polygons) ---------- */
+const vector = $('vector');
+const G = 8, cell = S / G, V = [], vv = [];
+for (let j = 0; j <= G; j++) {
+  V.push([]);
+  for (let i = 0; i <= G; i++) {
+    const x = i * cell + (i > 0 && i < G ? (rnd() - .5) * cell * .75 : 0);
+    const y = j * cell + (j > 0 && j < G ? (rnd() - .5) * cell * .75 : 0);
+    V[j].push([x, y]);
+  }
+}
+for (let j = 0; j < G; j++) {
+  vv.push([]);
+  for (let i = 0; i < G; i++) {
+    const v = clamp(.5 + .4 * Math.sin(i * .9 + j * .5) + (rnd() - .5) * .6);
+    vv[j].push(v);
+    const p = [V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]].map(q => q.join(',')).join(' ');
+    el('polygon', {points: p, fill: ramp(REDS, v), stroke: '#fff', 'stroke-opacity': .55, 'stroke-width': .6}, vector);
+  }
+}
+
+/* ---------- Points (drawn in screen space so the dots stay round) ---------- */
+const points = $('points');
+const outline = [[0, 0], [S, 0], [S, S], [0, S]].map(p => off(p[0], p[1]).join(',')).join('L');
+el('path', {d: 'M' + outline + 'Z', fill: 'rgba(120,160,150,.10)', stroke: '#2f5d50',
+            'stroke-width': 1.2, 'stroke-dasharray': '5 4'}, points);
+for (let k = 0; k < 22; k++) {
+  const o = off(14 + rnd() * 172, 14 + rnd() * 172);
+  el('circle', {cx: o[0], cy: o[1], r: 3.4, fill: '#1f3cff'}, points);
+}
+
+/* ---------- Hexagons (colors come from the layers beneath) ---------- */
+const hexes = $('hexes');
+place(hexes, 250);
+const r = 6.6, w = Math.sqrt(3) * r, hexList = [];
+const hexPts = [0, 1, 2, 3, 4, 5].map(k => {
+  const a = (-90 + 60 * k) * Math.PI / 180;
+  return (r * Math.cos(a)).toFixed(2) + ',' + (r * Math.sin(a)).toFixed(2);
+}).join(' ');
+for (let row = 0; row * r * 1.5 + r <= S - r + .1; row++) {
+  for (let col = 0; ; col++) {
+    const x = col * w + (row % 2 ? w : w / 2), y = row * r * 1.5 + r;
+    if (x > S - w / 2 + .1) break;
+    const f = field(x, y);
+    const v = .5 * f + .5 * vv[Math.min(G - 1, Math.floor(y / cell))][Math.min(G - 1, Math.floor(x / cell))];
+    const fill = f > .68 ? ramp(GREEN, (f - .68) / .3) : ramp(TAN, v);
+    const node = el('polygon', {points: hexPts, fill, stroke: 'rgba(255,255,255,.3)', 'stroke-width': .5, opacity: 0}, hexes);
+    hexList.push({node, x, y, d: Math.hypot(x - 100, y - 100) / 141});
+  }
+}
+
+/* ---------- Labels ---------- */
+const labels = $('labels');
+const layerLbls = el('g', {}, labels), hexLbl = el('g', {}, labels);
+const pill = (parent, y, title, lines, withLine) => {
+  if (withLine) el('line', {x1: CX + A * S + 5, x2: 492, y1: y, y2: y, stroke: '#2f5d50', 'stroke-width': 1, 'stroke-dasharray': '3 3'}, parent);
+  el('rect', {x: 492, y: y - 28, width: 215, height: 56, rx: 8, fill: '#f7f8f3', stroke: '#c5d3c8'}, parent);
+  txt(parent, 504, y - 8, 't', title);
+  lines.forEach((s, i) => txt(parent, 504, y + 8 + i * 14, 's', s));
+};
+pill(layerLbls, 130, 'Point',  ['Discrete locations, e.g.', 'monitoring stations'], true);
+pill(layerLbls, 215, 'Vector', ['Polygons, e.g. census', 'tracts or counties'], true);
+pill(layerLbls, 300, 'Raster', ['Gridded surfaces, e.g.', 'satellite or modeled estimates'], true);
+pill(hexLbl, 250, 'Hexified data', ['Harmonized values from', 'every source layer'], false);
+
+/* ---------- Timeline (t runs 0..1 over T ms) ---------- */
+const scene = $('scene');
+function draw(t) {
+  scene.setAttribute('opacity', seg(t, 0, .05) * (1 - seg(t, .95, 1)));
+
+  const yP = 130 + 120 * seg(t, .30, .46);
+  const yV = 215 + 35  * seg(t, .34, .50);
+  const yR = 300 - 50  * seg(t, .38, .52);
+  place(raster, yR);
+  place(vector, yV);
+  points.setAttribute('transform', `translate(${CX} ${yP})`);
+
+  raster.setAttribute('opacity', 1 - seg(t, .64, .74));
+  vector.setAttribute('opacity', 1 - seg(t, .64, .74));
+  points.setAttribute('opacity', 1 - seg(t, .56, .64));
+
+  const hu = clamp((t - .54) / .2);
+  hexList.forEach(h => {
+    const p = ease((hu - h.d * .55) / .45);
+    h.node.setAttribute('opacity', p);
+    h.node.setAttribute('transform', `translate(${h.x} ${h.y}) scale(${p || .001})`);
+  });
+
+  layerLbls.setAttribute('opacity', seg(t, 0, .1) * (1 - seg(t, .24, .32)));
+  hexLbl.setAttribute('opacity', seg(t, .72, .8));
+}
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  draw(.85);                       // static final state
+} else {
+  const loop = ts => { draw((ts % T) / T); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+})();
+</script>
+</body>
+</html>
