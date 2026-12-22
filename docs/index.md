@@ -58,7 +58,7 @@ Encourage collaboration and resources that help exposomic research grow and make
 
 ## From many sources to one grid { #hexify }
 
-C-HER converts points, polygons and gridded surfaces into one consistent hexagonal grid.
+C-HER converts points, polygons and gridded surfaces into one consistent hexagonal grid that does not change over time.
 
 <iframe src="assets/animations/hexify.html" title="Animation: point, vector and raster layers combining into hexagonal data" loading="lazy" style="width:100%;max-width:760px;aspect-ratio:760/420;border:0;display:block;margin:2rem auto"></iframe>
 
