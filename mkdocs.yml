@@ -52,6 +52,8 @@ nav:
       - Geocoding: standards/geocoding.md
       - Metadata: standards/metadata.md
       - Storage: standards/storage.md
+  - Documents: 
+      - Documents: documents/index.md
   - Publications:
       - Papers: publications/papers.md
   - Notebooks:
