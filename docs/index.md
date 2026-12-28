@@ -20,7 +20,7 @@ The **Centralized Health & Exposomic Resource** brings people and ideas together
 <div class="hero-art" aria-hidden="true">
   <div class="art-orbit orbit-a"></div>
   <div class="art-orbit orbit-b"></div>
-  <div class="art-core"><span>C·HER</span><small>health &amp; place</small></div>
+  <div class="art-core"><img src="assets/images/C-HER_logo.svg" alt=""></div>
   <span class="art-point point-a">⌁</span><span class="art-point point-b">✳</span>
   <span class="art-point point-c">↗</span><span class="art-point point-d">◎</span>
 </div>
