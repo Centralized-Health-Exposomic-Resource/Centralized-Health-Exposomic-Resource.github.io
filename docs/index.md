@@ -17,12 +17,8 @@ The **Centralized Health & Exposomic Resource** brings people and ideas together
 
 </div>
 
-<div class="hero-art" aria-hidden="true">
-  <div class="art-orbit orbit-a"></div>
-  <div class="art-orbit orbit-b"></div>
-  <div class="art-core"><img src="assets/images/C-HER_logo.svg" alt=""></div>
-  <span class="art-point point-a">⌁</span><span class="art-point point-b">✳</span>
-  <span class="art-point point-c">↗</span><span class="art-point point-d">◎</span>
+<div class="hero-logo">
+  <img src="assets/images/C-HER_logo.svg" alt="C-HER: Centralized Health and Exposomic Resource">
 </div>
 </div>
 
