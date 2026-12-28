@@ -16,7 +16,6 @@ theme:
   features:
     - navigation.footer
     - navigation.top
-    - content.action.edit
     - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
